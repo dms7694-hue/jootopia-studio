@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>layout check (temporary)</title>
+<style>
+  body{margin:0;background:#1d1d1b;font:12px/1.5 monospace;color:#9fe89f;}
+  .row{display:flex;gap:20px;padding:12px;align-items:flex-start;flex-wrap:wrap;}
+  .col{background:#000;}
+  .cap{color:#ddd;font:12px monospace;padding:4px 0;}
+  iframe{border:0;display:block;background:#fff;}
+  pre{margin:0;padding:10px;white-space:pre-wrap;color:#9fe89f;max-width:900px;}
+</style>
+</head>
+<body>
+<pre id="out">measuring…</pre>
+<div class="row">
+  <div class="col"><div class="cap">PILATES 390x844</div><iframe id="pilates" src="../pilates/" width="390" height="844"></iframe></div>
+  <div class="col"><div class="cap">STUDIO 390x844</div><iframe id="studio" src="../" width="390" height="844"></iframe></div>
+</div>
+<script>
+  function measure(id){
+    var f = document.getElementById(id);
+    try{
+      var d = f.contentDocument, w = f.contentWindow;
+      var vw = w.innerWidth;
+      var bad = [];
+      d.querySelectorAll('body *').forEach(function(el){
+        var r = el.getBoundingClientRect();
+        if(r.width > 0 && (r.right > vw + 1 || r.left < -1)){
+          bad.push(el.tagName.toLowerCase() + '.' + (el.className||'').toString().split(' ')[0] + ' [' + Math.round(r.left) + '→' + Math.round(r.right) + ']');
+        }
+      });
+      return id + ': innerWidth=' + vw
+        + ' scrollWidth=' + d.documentElement.scrollWidth
+        + ' overflow=' + (d.documentElement.scrollWidth > vw + 1)
+        + '\n  wide: ' + (bad.slice(0,8).join(', ') || 'none');
+    }catch(e){ return id + ': ERROR ' + e.message; }
+  }
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      document.getElementById('out').textContent = measure('pilates') + '\n' + measure('studio')
+        + '\n\nwindow: ' + window.innerWidth + 'x' + window.innerHeight;
+    }, 1500);
+  });
+</script>
+</body>
+</html>
