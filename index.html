@@ -18,8 +18,8 @@
     --paper:#F8F8F6;
     --paper-2:#F1F1ED;
     --ink:#141413;
-    --ink-soft:#33332F;
-    --muted:#6E6E6A;
+    --ink-soft:#2E2E29;
+    --muted:#58584F;
     --line:rgba(20,20,19,.14);
     --line-soft:rgba(20,20,19,.08);
     --serif:"Noto Serif KR","Iowan Old Style","Apple SD Gothic Neo",serif;
@@ -84,7 +84,7 @@
   @media (max-width:900px){.nav{display:none;}}
 
   /* ---------- hero ---------- */
-  .hero{padding:clamp(48px,7vw,96px) 0 clamp(48px,6vw,88px);}
+  .hero{padding:clamp(40px,7vw,96px) 0 clamp(44px,6vw,88px);}
   .hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(28px,5vw,72px);align-items:end;}
   .hero h1{
     font-family:var(--serif);font-weight:400;
@@ -93,8 +93,22 @@
     letter-spacing:-0.035em;
   }
   .hero h1 em{font-style:normal;color:var(--muted);}
-  .hero-sub{margin-top:24px;max-width:46ch;color:var(--ink-soft);font-size:clamp(14px,1.15vw,15.5px);line-height:1.85;}
-  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;}
+  .hero-sub{margin-top:22px;max-width:48ch;color:var(--ink-soft);font-size:clamp(14.5px,1.15vw,16px);line-height:1.85;}
+  /* key terms, above the fold */
+  .hero-price{display:flex;flex-wrap:wrap;gap:7px 8px;margin-top:24px;}
+  .hero-price li{
+    display:inline-flex;align-items:baseline;gap:5px;
+    font-size:12.5px;letter-spacing:.01em;color:var(--ink-soft);
+    border:1px solid var(--line);border-radius:999px;padding:7px 13px;
+    background:rgba(20,20,19,.028);
+  }
+  .hero-price li b{font-family:var(--serif);font-weight:600;font-size:14px;letter-spacing:-0.01em;color:var(--ink);}
+  .hero-price li:first-child{background:var(--ink);border-color:var(--ink);color:var(--paper);}
+  .hero-price li:first-child b{color:var(--paper);font-weight:500;}
+  .hero-cta{margin-top:26px;}
+  .hero-cta .btn{width:100%;max-width:330px;}
+  .hero-cta-note{margin-top:12px;font-size:12.4px;color:var(--ink-soft);line-height:1.7;max-width:44ch;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;}
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:9px;
     padding:14px 24px;border-radius:999px;font-size:13.5px;letter-spacing:.01em;
@@ -103,24 +117,28 @@
   .btn:hover{transform:translateY(-1px);}
   .btn-solid{background:var(--ink);color:var(--paper);}
   .btn-solid:hover{background:#2b2b27;}
+  .btn-lg{padding:17px 30px;font-size:15px;font-weight:500;letter-spacing:.005em;min-height:54px;}
+  .btn[disabled]{opacity:.6;cursor:default;transform:none;}
   .btn-ghost{background:transparent;color:var(--ink);}
   .btn-ghost:hover{background:rgba(20,20,19,.06);}
-  .hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;color:var(--muted);font-size:12.5px;}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;color:var(--ink-soft);font-size:12.5px;}
   .hero-meta span{display:inline-flex;align-items:center;gap:7px;}
-  .hero-meta span::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--muted);}
+  .hero-meta span::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--ink-soft);}
   .hero-figure{position:relative;}
   .hero-figure img{width:100%;aspect-ratio:4/4.6;object-fit:cover;filter:saturate(.92) contrast(1.02);}
   .hero-figure figcaption{
     margin-top:12px;font-size:11px;letter-spacing:.04em;color:var(--muted);text-align:right;
   }
   @media (max-width:880px){
-    .hero-grid{grid-template-columns:1fr;gap:36px;}
-    .hero-figure{order:-1;}
-    .hero-figure img{aspect-ratio:4/3.4;}
+    .hero-grid{grid-template-columns:1fr;gap:30px;}
+    .hero{padding-top:clamp(20px,4vw,40px);}
+    .hero-figure img{aspect-ratio:4/3.2;}
+    .hero-figure figcaption{text-align:left;}
   }
 
   /* ---------- section head ---------- */
   .sec{padding-block:var(--section);}
+  .sec--tint{background:var(--paper-2);}
   .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(30px,4vw,52px);}
   .sec-head h2{font-family:var(--serif);font-size:clamp(24px,2.9vw,37px);letter-spacing:-0.03em;margin-top:14px;}
   .sec-head p{color:var(--muted);font-size:13.5px;max-width:40ch;line-height:1.8;}
@@ -182,12 +200,18 @@
     font-size:10px;letter-spacing:.16em;padding:7px 12px;text-transform:uppercase;
   }
   .addon{
-    margin-top:-1px;border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px 32px;
-    align-items:center;justify-content:space-between;padding:22px clamp(24px,2.6vw,38px);
+    margin-top:-1px;border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px 32px;
+    align-items:flex-start;justify-content:space-between;padding:22px clamp(24px,2.6vw,38px);
+    background:var(--paper);
   }
+  .addon-main{max-width:58ch;}
   .addon strong{font-weight:500;font-size:13.5px;}
-  .addon span{font-size:13px;color:var(--muted);}
+  .addon .addon-sub{font-size:13px;color:var(--ink-soft);}
+  .addon-note{margin-top:9px;font-size:12.4px;color:var(--muted);line-height:1.75;}
+  .addon-price{display:flex;flex-direction:column;gap:6px;flex:none;}
   .addon .price{font-family:var(--serif);font-size:19px;color:var(--ink);}
+  .addon .price b{font-weight:600;}
+  .addon-price-note{font-size:12.3px;color:var(--muted);line-height:1.6;}
   @media (max-width:900px){
     .pkgs{grid-template-columns:1fr;}
     .pkg{border-right:0;border-bottom:1px solid var(--line);}
@@ -228,7 +252,8 @@
   .contact{background:var(--paper-2);}
   .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,76px);align-items:start;}
   .contact h2{font-family:var(--serif);font-size:clamp(26px,3.1vw,40px);letter-spacing:-0.035em;margin-top:14px;}
-  .contact p.lead{margin-top:18px;color:var(--ink-soft);font-size:13.8px;line-height:1.85;max-width:38ch;}
+  .contact p.lead{margin-top:18px;color:var(--ink-soft);font-size:14px;line-height:1.85;max-width:46ch;}
+  .contact-note{margin-top:18px;font-size:12.4px;color:var(--muted);line-height:1.8;max-width:46ch;}
   .contact-direct{margin-top:34px;display:grid;gap:16px;}
   .contact-direct a{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px;font-size:13.5px;}
   .contact-direct a span{color:var(--muted);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;}
@@ -249,18 +274,19 @@
   .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
   @media (max-width:520px){.form-row{grid-template-columns:1fr;}}
   .form-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px;}
-  .form-actions .btn{padding:12px 20px;font-size:13px;}
-  .preview{
-    display:none;margin-top:8px;border:1px solid var(--line);background:var(--paper);
-    padding:18px;
+  .form-actions .btn{padding:15px 24px;font-size:14px;min-height:50px;}
+  .form-status{
+    display:none;border:1px solid var(--line);background:var(--paper);
+    padding:16px 18px;font-size:13.5px;line-height:1.75;color:var(--ink-soft);
   }
-  .preview.show{display:block;}
-  .preview h4{font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:12px;font-weight:500;}
-  .preview pre{
-    margin:0;font-family:var(--sans);font-size:12.8px;line-height:1.85;color:var(--ink-soft);
-    white-space:pre-wrap;word-break:break-word;max-height:260px;overflow:auto;
-  }
-  .form-note{font-size:11.5px;color:var(--muted);line-height:1.7;margin-top:4px;}
+  .form-status.show{display:block;}
+  .form-status b{display:block;font-weight:500;color:var(--ink);font-size:14.5px;margin-bottom:6px;}
+  .form-status[data-state="ok"]{border-color:rgba(20,20,19,.32);}
+  .form-status[data-state="err"]{border-color:#A33B2B;color:#7E2A1E;}
+  .form-status[data-state="err"] b{color:#7E2A1E;}
+  .form-status a{border-bottom:1px solid currentColor;}
+  .preview{display:none;}
+  .form-note{font-size:12px;color:var(--muted);line-height:1.75;margin-top:4px;}
   @media (max-width:880px){.contact-grid{grid-template-columns:1fr;}}
 
   /* ---------- footer ---------- */
@@ -271,6 +297,72 @@
   .foot-links{display:flex;gap:22px;font-size:12.5px;color:var(--muted);flex-wrap:wrap;}
   .foot-links a:hover{color:var(--ink);}
   .foot-note{margin-top:36px;padding-top:20px;border-top:1px solid var(--line-soft);font-size:11.5px;color:var(--muted);line-height:1.9;}
+
+  /* ---------- sticky mobile CTA ---------- */
+  .mcta{
+    position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;
+    align-items:center;gap:10px;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(248,248,246,.97);border-top:1px solid var(--line);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    transition:transform .3s ease,opacity .3s ease;
+  }
+  .mcta .btn{flex:1;padding:15px 18px;font-size:15px;font-weight:500;min-height:50px;}
+  .mcta.is-hidden{transform:translateY(120%);opacity:0;pointer-events:none;}
+  @media (max-width:880px){
+    .mcta{display:flex;}
+    body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
+  }
+  @media (max-width:880px) and (prefers-reduced-motion:reduce){
+    .mcta{transition:none;}
+  }
+
+  /* ---------- mobile readability ---------- */
+  @media (max-width:760px){
+    body{line-height:1.75;}
+    .hero h1{font-size:clamp(28px,7.6vw,34px);line-height:1.3;}
+    .hero-sub{font-size:16px;line-height:1.8;}
+    .hero-price li{font-size:13.5px;padding:8px 14px;}
+    .hero-price li b{font-size:15px;}
+    .hero-cta .btn{max-width:none;width:100%;}
+    .hero-cta-note{font-size:13.5px;}
+    .hero-actions .btn{flex:1 1 auto;}
+    .hero-meta{font-size:13.5px;color:var(--ink-soft);}
+    .eyebrow{font-size:11.5px;letter-spacing:.18em;color:var(--muted);}
+    .sec-head p{font-size:15px;line-height:1.8;}
+    .demo-body p{font-size:15px;}
+    .demo-body h3 small{font-size:13px;}
+    .demo-list li{font-size:12.8px;padding:6px 11px;}
+    .demo-go{font-size:15px;}
+    .note-inline{font-size:13.2px;line-height:1.8;}
+    .pkg-tag{font-size:11px;}
+    .pkg h3{font-size:22px;}
+    .pkg h3 span{font-size:13px;}
+    .pkg ul{font-size:14.5px;}
+    .pkg-price small{font-size:13px;}
+    .addon strong{font-size:15px;}
+    .addon .addon-sub{font-size:14px;}
+    .addon-note{font-size:13.4px;}
+    .addon-price-note{font-size:13px;}
+    .step b{font-size:12px;}
+    .step h3{font-size:16.5px;}
+    .step p{font-size:14px;color:var(--muted);}
+    .term h3{font-size:14px;}
+    .term dt{font-size:12.8px;color:var(--muted);}
+    .term dd{font-size:14px;}
+    .faq-q{font-size:16px;padding:20px 0;}
+    .faq-a p{font-size:15px;line-height:1.85;}
+    .contact p.lead{font-size:15.5px;}
+    .contact-note{font-size:13px;}
+    .contact-direct a{font-size:15px;}
+    .field label{font-size:12px;color:var(--muted);}
+    .field input,.field select,.field textarea{font-size:16px;padding:14px 13px;}
+    .field textarea{min-height:128px;}
+    .form-note{font-size:12.8px;}
+    .form-status{font-size:14px;}
+    .foot-links{font-size:13.5px;}
+    .foot-note{font-size:12.8px;line-height:1.85;}
+  }
 
   /* ---------- reveal ---------- */
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);}
@@ -306,20 +398,29 @@
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">Small business website studio · 일산 · 파주</p>
-        <h1>매장의 공기를 옮긴,<br><em>조용하고 정확한 홈페이지.</em></h1>
+        <h1>우리 매장만의 홈페이지.<br><em>소개부터 상담·예약까지 한 번에.</em></h1>
         <p class="hero-sub">
-          필라테스·요가·뷰티·병원처럼 &lsquo;공간의 신뢰&rsquo;가 중요한 매장을 위한 홈페이지를 직접 만듭니다.
-          템플릿을 복사해 끼워 넣는 대신, 매장마다 하나씩 손으로 짓습니다.
-          사진 한 장, 문장 한 줄, 예약 버튼의 위치까지 상담하면서 정합니다.
+          필라테스·요가·뷰티·병원처럼 &lsquo;공간의 신뢰&rsquo;가 중요한 매장의 홈페이지를 직접 만듭니다.
+          손님이 매장을 알고, 상담을 신청하고, 예약까지 이어지는 흐름을 한 페이지에 담습니다.
         </p>
+        <ul class="hero-price">
+          <li><b>299,000원</b>부터</li>
+          <li>모바일 최적화</li>
+          <li>예약 연결</li>
+          <li>소유권 이전</li>
+        </ul>
+        <div class="hero-cta">
+          <a class="btn btn-solid btn-lg" href="#contact">무료 상담 신청하기 <span aria-hidden="true">→</span></a>
+          <p class="hero-cta-note">15분 안에 업종·목표·필요한 기능을 정리해 드립니다. 계약 의무 없습니다.</p>
+        </div>
         <div class="hero-actions">
-          <a class="btn btn-solid" href="pilates/">필라테스 데모 보기 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="pilates/">필라테스 데모 보기 <span aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="#packages">패키지와 금액</a>
         </div>
         <div class="hero-meta">
           <span>제작 3~10영업일</span>
           <span>원페이지 ~ 7페이지</span>
-          <span>소유권 이전 포함</span>
+          <span>수정 1~3회 포함</span>
           <span>부가세 별도</span>
         </div>
       </div>
@@ -380,7 +481,7 @@
   <hr class="rule">
 
   <!-- ================= PACKAGES ================= -->
-  <section class="sec" id="packages">
+  <section class="sec sec--tint" id="packages">
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
@@ -435,13 +536,13 @@
       </div>
 
       <div class="addon reveal">
-        <div>
-          <strong>선택형 유지관리</strong>
-          <span> &nbsp;— 오픈 후 문구·사진·시간표를 대신 고쳐 드립니다.</span>
+        <div class="addon-main">
+          <div><strong>선택형 유지관리</strong> <span class="addon-sub">— 오픈 후 문구·사진·시간표를 대신 고쳐 드립니다.</span></div>
+          <p class="addon-note">예: 시간표·가격 변경, 새 프로그램 사진 교체, 휴무 공지 반영처럼 매달 바뀌는 내용을 대신 고쳐 드립니다.</p>
         </div>
-        <div style="display:flex;gap:20px;align-items:baseline;flex-wrap:wrap;">
+        <div class="addon-price">
           <span class="price"><b>월 49,000원</b></span>
-          <span style="font-size:12.5px;">월 2회 단순 수정 · 부가세 별도 · 매월 해지 가능</span>
+          <span class="addon-price-note">월 2회 단순 수정 · 부가세 별도 · 매월 해지 가능</span>
         </div>
       </div>
       <p class="note-inline">
@@ -496,7 +597,7 @@
   <hr class="rule">
 
   <!-- ================= TERMS ================= -->
-  <section class="sec" id="terms">
+  <section class="sec sec--tint" id="terms">
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
@@ -580,11 +681,13 @@
     <div class="wrap contact-grid">
       <div class="reveal">
         <p class="eyebrow">Contact</p>
-        <h2>매장 이름과<br>하고 싶은 것 하나만 알려 주세요.</h2>
+        <h2>매장 홈페이지,<br>어디서부터 시작할지 모르겠다면</h2>
         <p class="lead">
-          업종, 원하는 패키지, 대략의 오픈 희망일을 적어 보내 주시면
-          하루 안에 가능한 일정과 금액을 정리해 답장드립니다.
+          지금 매장 사진 몇 장과, 손님이 가장 많이 묻는 질문 하나만 보내 주세요.
+          원페이지로 충분한지, 예약까지 이어지는 구성이 필요한지 먼저 판단해 드립니다.
+          견적과 일정은 문서로 확정하고, 시작 전에는 어떤 비용도 발생하지 않습니다.
         </p>
+        <p class="contact-note">상담 가능 지역: 일산·파주 (그 외 지역은 메시지로 진행 가능) · 제작 3~10영업일 · 부가세 별도</p>
         <div class="contact-direct">
           <a href="mailto:dms7694@naver.com?subject=%5BJOOTOPIA%20STUDIO%5D%20%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%20%EC%A0%9C%EC%9E%91%20%EB%AC%B8%EC%9D%98">
             dms7694@naver.com <span>Email</span>
@@ -595,7 +698,12 @@
         </div>
       </div>
 
-      <form class="inq reveal" id="inq-form" novalidate>
+      <form class="inq reveal" id="inq-form" novalidate
+            action="https://formsubmit.co/dms7694@naver.com" method="POST">
+        <input type="hidden" name="_subject" value="[JOOTOPIA STUDIO] 홈페이지 제작 문의">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
         <div class="form-row">
           <div class="field">
             <label for="inq-name">이름 / 상호</label>
@@ -635,22 +743,24 @@
           <textarea id="inq-msg" name="msg" placeholder="예) 1월 초 오픈 희망, 체험 수업 예약을 받고 싶어요. 지금은 인스타그램만 쓰고 있습니다."></textarea>
         </div>
         <div class="form-actions">
-          <button class="btn btn-solid" type="submit">문의 내용 미리보기</button>
-          <button class="btn btn-ghost" type="button" id="copy-btn" hidden>복사하기</button>
-          <a class="btn btn-ghost" id="mail-btn" href="#" hidden>메일로 보내기</a>
+          <button class="btn btn-solid" type="submit" id="send-btn">상담 신청 보내기</button>
+          <button class="btn btn-ghost" type="button" id="copy-btn" hidden>내용 복사하기</button>
+          <a class="btn btn-ghost" id="mail-btn" href="mailto:dms7694@naver.com" hidden>메일로 보내기</a>
         </div>
         <p class="form-note">
-          이 폼은 미리보기입니다. 전송되지 않으므로, 내용을 확인한 뒤 복사해서 메일로 보내 주세요.
-          작성하신 내용은 서버에 저장되지 않습니다.
+          보내주신 내용은 상담 답변에만 사용하고, 상담이 끝나면 파기합니다.
+          전송은 FormSubmit을 거쳐 dms7694@naver.com 으로 바로 전달됩니다.
         </p>
-        <div class="preview" id="preview" aria-live="polite">
-          <h4>보낼 내용 미리보기</h4>
-          <pre id="preview-text"></pre>
-        </div>
+        <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
       </form>
     </div>
   </section>
 </main>
+
+<!-- ================= STICKY MOBILE CTA ================= -->
+<div class="mcta" id="mcta">
+  <a class="btn btn-solid" href="#contact">무료 상담 신청하기</a>
+</div>
 
 <footer class="site-foot">
   <div class="wrap">
@@ -712,12 +822,15 @@
     revealEls.forEach(function(el){ el.classList.add('in'); });
   }
 
-  /* --- inquiry preview / copy / mailto --- */
+  /* --- inquiry form: real email delivery via FormSubmit --- */
   var form = document.getElementById('inq-form');
-  var preview = document.getElementById('preview');
-  var previewText = document.getElementById('preview-text');
+  var sendBtn = document.getElementById('send-btn');
+  var statusBox = document.getElementById('form-status');
   var copyBtn = document.getElementById('copy-btn');
   var mailBtn = document.getElementById('mail-btn');
+  var ENDPOINT = 'https://formsubmit.co/ajax/dms7694@naver.com';
+  var MAIL = 'dms7694@naver.com';
+  var SUBJECT = '[JOOTOPIA STUDIO] 홈페이지 제작 문의';
   var lastBody = '';
 
   function setErr(name, msg){
@@ -727,46 +840,109 @@
     if(input) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
   }
 
-  function buildBody(){
-    var name = form.name.value.trim();
-    var contact = form.contact.value.trim();
-    var type = form.type.value;
-    var pkg = form.pkg.value;
-    var msg = form.msg.value.trim() || '(하고 싶은 것 미작성)';
+  function setStatus(state, title, html){
+    if(!state){ statusBox.className = 'form-status'; statusBox.innerHTML = ''; return; }
+    statusBox.className = 'form-status show';
+    statusBox.setAttribute('data-state', state);
+    statusBox.innerHTML = '<b>' + title + '</b>' + (html || '');
+  }
+
+  function buildBody(v){
     return '[JOOTOPIA STUDIO] 홈페이지 제작 문의\n\n'
-      + '이름/상호: ' + name + '\n'
-      + '연락처: ' + contact + '\n'
-      + '업종: ' + type + '\n'
-      + '희망 패키지: ' + pkg + '\n\n'
-      + '하고 싶은 것 / 희망 오픈일\n' + msg + '\n';
+      + '이름/상호: ' + v.name + '\n'
+      + '연락처: ' + v.contact + '\n'
+      + '업종: ' + v.type + '\n'
+      + '희망 패키지: ' + v.pkg + '\n\n'
+      + '하고 싶은 것 / 희망 오픈일\n' + (v.msg || '(미작성)') + '\n';
+  }
+
+  function mailtoHref(body){
+    return 'mailto:' + MAIL + '?subject=' + encodeURIComponent(SUBJECT) + '&body=' + encodeURIComponent(body);
+  }
+
+  function showFallback(){
+    copyBtn.hidden = false;
+    mailBtn.hidden = false;
+    mailBtn.href = mailtoHref(lastBody);
   }
 
   form.addEventListener('submit', function(ev){
     ev.preventDefault();
     var ok = true;
-    if(!form.name.value.trim()){ setErr('name','이름 또는 상호를 적어 주세요.'); ok = false; } else { setErr('name',''); }
-    var c = form.contact.value.trim();
-    if(!c){ setErr('contact','연락처나 메일 주소를 적어 주세요.'); ok = false; }
-    else if(!(/^[0-9+\-\s()]{8,}$/.test(c) || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c))){
+    var v = {
+      name: form.name.value.trim(),
+      contact: form.contact.value.trim(),
+      type: form.type.value,
+      pkg: form.pkg.value,
+      msg: form.msg.value.trim()
+    };
+
+    if(!v.name){ setErr('name','이름 또는 상호를 적어 주세요.'); ok = false; } else { setErr('name',''); }
+    if(!v.contact){ setErr('contact','연락처나 메일 주소를 적어 주세요.'); ok = false; }
+    else if(!(/^[0-9+\-\s()]{8,}$/.test(v.contact) || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.contact))){
       setErr('contact','연락처 형식이 조금 이상합니다. 숫자 또는 메일 주소로 적어 주세요.'); ok = false;
     } else { setErr('contact',''); }
 
     if(!ok){
-      preview.classList.remove('show');
+      setStatus(null);
       copyBtn.hidden = true; mailBtn.hidden = true;
       var firstBad = form.querySelector('[aria-invalid="true"]');
       if(firstBad) firstBad.focus();
       return;
     }
 
-    lastBody = buildBody();
-    previewText.textContent = lastBody;
-    preview.classList.add('show');
-    copyBtn.hidden = false;
-    mailBtn.hidden = false;
-    mailBtn.href = 'mailto:dms7694@naver.com?subject=' + encodeURIComponent('[JOOTOPIA STUDIO] 홈페이지 제작 문의')
-      + '&body=' + encodeURIComponent(lastBody);
-    preview.scrollIntoView({behavior:'smooth', block:'nearest'});
+    lastBody = buildBody(v);
+    var payload = {
+      name: v.name,
+      contact: v.contact,
+      type: v.type,
+      pkg: v.pkg,
+      msg: v.msg || '(미작성)',
+      _subject: SUBJECT,
+      _template: 'table',
+      _captcha: 'false'
+    };
+    if(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.contact)){ payload._replyto = v.contact; }
+
+    sendBtn.disabled = true;
+    var label = sendBtn.textContent;
+    sendBtn.textContent = '보내는 중…';
+    setStatus('ok','보내는 중입니다…','잠시만 기다려 주세요.');
+    statusBox.setAttribute('data-state','pending');
+
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify(payload)
+    }).then(function(r){
+      return r.text().then(function(t){
+        var j = null;
+        try{ j = JSON.parse(t); }catch(e){}
+        return {ok:r.ok, status:r.status, json:j, raw:t};
+      });
+    }).then(function(res){
+      var sent = !!(res.json && (res.json.success === true || res.json.success === 'true'));
+      if(sent){
+        setStatus('ok','상담 신청이 접수되었습니다.',
+          '확인해서 하루 안에 답장드리겠습니다. 급하시면 <a href="' + mailtoHref(lastBody) + '">' + MAIL + '</a> 으로 바로 보내셔도 됩니다.');
+        copyBtn.hidden = true; mailBtn.hidden = true;
+        form.reset();
+        statusBox.scrollIntoView({behavior:'smooth', block:'center'});
+      } else {
+        statusBox.dataset.debug = 'status:' + res.status + ' ' + (res.raw || '').slice(0,300);
+        setStatus('err','전송이 완료되지 않았습니다.',
+          '메일 서비스가 응답하지 않았습니다. 아래 <span style="font-weight:500;">내용 복사하기</span>로 복사해 메일로 보내 주시면 바로 확인하겠습니다.');
+        showFallback();
+      }
+    }).catch(function(err){
+      statusBox.dataset.debug = 'net:' + (err && err.message ? err.message : 'error');
+      setStatus('err','전송이 완료되지 않았습니다.',
+        '네트워크 연결을 확인해 주세요. 아래 <span style="font-weight:500;">내용 복사하기</span>로 복사해 메일로 보내 주시면 바로 확인하겠습니다.');
+      showFallback();
+    }).then(function(){
+      sendBtn.disabled = false;
+      sendBtn.textContent = label;
+    });
   });
 
   copyBtn.addEventListener('click', function(){
@@ -789,6 +965,18 @@
       document.body.removeChild(ta);
     }
   });
+
+  /* --- sticky mobile CTA: hide while the inquiry section is on screen --- */
+  var mcta = document.getElementById('mcta');
+  var contactSec = document.getElementById('contact');
+  if(mcta && contactSec && 'IntersectionObserver' in window){
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        mcta.classList.toggle('is-hidden', e.isIntersecting);
+      });
+    }, {threshold:0.12});
+    cio.observe(contactSec);
+  }
 })();
 </script>
 </body>
