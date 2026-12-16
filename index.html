@@ -396,7 +396,7 @@
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">Small business website studio · 일산 · 파주</p>
-        <h1>우리 매장만의 홈페이지.<br><em>소개부터 상담·예약까지 한 번에.</em></h1>
+        <h1>우리 매장만의 홈페이지.<br><em>소개부터 상담·예약까지<br>한 번에.</em></h1>
         <p class="hero-sub">
           필라테스·요가·뷰티·병원처럼 &lsquo;공간의 신뢰&rsquo;가 중요한 매장의 홈페이지를 직접 만듭니다.
           손님이 매장을 알고, 상담을 신청하고, 예약까지 이어지는 흐름을 한 페이지에 담습니다.
@@ -908,10 +908,14 @@
     setStatus('ok','보내는 중입니다…','잠시만 기다려 주세요.');
     statusBox.setAttribute('data-state','pending');
 
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 12000) : null;
+
     fetch(ENDPOINT, {
       method: 'POST',
       headers: {'Content-Type':'application/json','Accept':'application/json'},
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
     }).then(function(r){
       return r.text().then(function(t){
         var j = null;
@@ -933,11 +937,15 @@
         showFallback();
       }
     }).catch(function(err){
-      statusBox.dataset.debug = 'net:' + (err && err.message ? err.message : 'error');
+      if(timer) clearTimeout(timer);
+      var aborted = err && err.name === 'AbortError';
+      statusBox.dataset.debug = 'net:' + (err && err.name ? err.name : 'error') + ' ' + (err && err.message ? err.message : '');
       setStatus('err','전송이 완료되지 않았습니다.',
-        '네트워크 연결을 확인해 주세요. 아래 <span style="font-weight:500;">내용 복사하기</span>로 복사해 메일로 보내 주시면 바로 확인하겠습니다.');
+        (aborted ? '메일 서비스 응답이 늦어지고 있습니다. ' : '네트워크 연결을 확인해 주세요. ')
+        + '아래 <span style="font-weight:500;">내용 복사하기</span>로 복사해 메일로 보내 주시면 바로 확인하겠습니다.');
       showFallback();
     }).then(function(){
+      if(timer) clearTimeout(timer);
       sendBtn.disabled = false;
       sendBtn.textContent = label;
     });
