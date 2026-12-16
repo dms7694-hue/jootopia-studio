@@ -39,6 +39,11 @@
     -webkit-font-smoothing:antialiased;overflow-x:hidden;
     word-break:keep-all;overflow-wrap:break-word;
   }
+  /* clip (not hidden) keeps the page out of a scroll container, which on iOS
+     leaves stale text painted under the sticky header while scrolling */
+  @supports (overflow: clip){
+    html,body{overflow-x:clip;}
+  }
   [hidden]{display:none !important;}
   figure{margin:0;}
   img{display:block;max-width:100%;height:auto;}
@@ -61,7 +66,7 @@
     position:sticky;top:0;left:0;right:0;z-index:80;
     background:#F7F6F2;
     border-bottom:1px solid var(--line-soft);
-    transition:box-shadow .3s ease;
+    isolation:isolate;
   }
   .hd-in{display:flex;align-items:center;justify-content:space-between;gap:18px;height:68px;max-width:1160px;margin:0 auto;padding-inline:var(--pad);}
   .brand{display:block;flex:none;}
@@ -76,6 +81,7 @@
   }
   .hd-cta:hover{background:var(--ink);color:var(--bg);}
   .hd.scrolled{box-shadow:0 8px 26px rgba(28,27,25,.05);}
+  @media (max-width:960px){.hd.scrolled{box-shadow:none;}}
   .burger{display:none;width:40px;height:40px;position:relative;flex:none;}
   .burger span{position:absolute;left:9px;right:9px;height:1px;background:var(--ink);transition:transform .3s,opacity .3s;}
   .burger span:nth-child(1){top:15px;} .burger span:nth-child(2){top:20px;} .burger span:nth-child(3){top:25px;}
@@ -153,7 +159,7 @@
   }
 
   /* ---------- generic section ---------- */
-  .sec{position:relative;padding-block:var(--sec);background:var(--bg);}
+  .sec{position:relative;padding-block:var(--sec);background:var(--bg);isolation:isolate;}
   .hero{position:relative;background:var(--bg);}
   .sec-head{max-width:640px;}
   .sec-head h2{font-family:var(--serif);font-size:clamp(25px,3.2vw,40px);letter-spacing:-0.04em;margin-top:16px;line-height:1.35;}
