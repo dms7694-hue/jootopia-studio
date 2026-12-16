@@ -6,7 +6,7 @@
 <title>JOOTOPIA STUDIO — 매장을 위한 홈페이지 제작</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141413'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='34' fill='%23F8F8F6' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#F8F8F6">
-<meta name="description" content="JOOTOPIA STUDIO는 필라테스·요가·뷰티·병원 같은 오프라인 매장을 위한 홈페이지를 직접 제작합니다. 원페이지 299,000원부터, 제작 3~10영업일, 소유권 이전 포함.">
+<meta name="description" content="JOOTOPIA STUDIO는 필라테스·키즈 수영·스킨케어·뷰티·병원 같은 오프라인 매장을 위한 홈페이지를 직접 제작합니다. 원페이지 299,000원부터, 제작 3~10영업일, 소유권 이전 포함.">
 <meta property="og:title" content="JOOTOPIA STUDIO — 매장을 위한 홈페이지 제작">
 <meta property="og:description" content="필라테스·요가·뷰티·병원 매장 홈페이지 제작. 자체 제작 데모와 패키지 안내.">
 <meta property="og:type" content="website">
@@ -141,41 +141,53 @@
   .sec-head h2{font-family:var(--serif);font-size:clamp(24px,2.9vw,37px);letter-spacing:-0.03em;margin-top:14px;}
   .sec-head p{color:var(--muted);font-size:13.5px;max-width:40ch;line-height:1.8;}
 
-  /* ---------- demo feature ---------- */
+  /* ---------- demo portfolio (3 cards) ---------- */
+  .demo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.8vw,24px);}
   .demo-card{
-    display:grid;grid-template-columns:1.15fr 1fr;
+    display:flex;flex-direction:column;
     border:1px solid var(--line);background:var(--paper);
-    transition:border-color .3s;
+    transition:border-color .3s,transform .35s;
   }
-  .demo-card:hover{border-color:var(--ink);}
-  .demo-media{position:relative;overflow:hidden;background:var(--paper-2);min-height:280px;}
-  .demo-media img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1);}
+  .demo-card:hover{border-color:var(--ink);transform:translateY(-2px);}
+  .demo-media{position:relative;overflow:hidden;background:var(--paper-2);aspect-ratio:4/3;}
+  .demo-media img{width:100%;height:100%;object-fit:cover;object-position:center 58%;transition:transform .9s cubic-bezier(.2,.7,.2,1);}
+  .demo-media--pilates img{object-position:center 62%;}
+  .demo-media--skin img{object-position:center 62%;}
   .demo-card:hover .demo-media img{transform:scale(1.03);}
   .demo-badge{
-    position:absolute;top:16px;left:16px;
+    position:absolute;top:14px;left:14px;
     background:rgba(248,248,246,.94);color:var(--ink);
     font-size:10px;letter-spacing:.16em;text-transform:uppercase;
-    padding:7px 12px;
+    padding:7px 11px;
   }
-  .demo-body{padding:clamp(24px,3.4vw,46px);display:flex;flex-direction:column;}
-  .demo-body h3{font-family:var(--serif);font-size:clamp(21px,2.2vw,29px);margin-top:16px;letter-spacing:-0.03em;}
-  .demo-body h3 small{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.06em;color:var(--muted);margin-top:10px;font-weight:400;}
-  .demo-body p{margin-top:16px;color:var(--ink-soft);font-size:13.5px;line-height:1.85;}
-  .demo-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px;}
+  .demo-body{padding:clamp(20px,2.1vw,30px);display:flex;flex-direction:column;flex:1;min-width:0;}
+  .demo-body .eyebrow{font-size:10.5px;letter-spacing:.18em;}
+  .demo-body h3{font-family:var(--serif);font-size:clamp(19px,1.75vw,24px);margin-top:12px;letter-spacing:-0.03em;line-height:1.3;}
+  .demo-body h3 small{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.03em;color:var(--muted);margin-top:9px;font-weight:400;line-height:1.6;}
+  .demo-body p{margin-top:14px;color:var(--ink-soft);font-size:13px;line-height:1.85;}
+  .demo-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;}
   .demo-list li{
-    font-size:11.5px;color:var(--muted);border:1px solid var(--line);
-    padding:5px 10px;border-radius:999px;
+    font-size:11px;color:var(--muted);border:1px solid var(--line);
+    padding:4px 9px;border-radius:999px;line-height:1.5;
   }
   .demo-go{
-    margin-top:auto;padding-top:26px;
+    margin-top:auto;padding-top:22px;
     display:inline-flex;align-items:center;gap:10px;
     font-size:13.5px;letter-spacing:.01em;border-bottom:1px solid var(--ink);align-self:flex-start;
     padding-bottom:4px;
   }
   .demo-go i{font-style:normal;transition:transform .3s;}
   .demo-card:hover .demo-go i{transform:translateX(5px);}
-  .note-inline{margin-top:16px;font-size:12px;color:var(--muted);line-height:1.75;}
-  @media (max-width:880px){.demo-card{grid-template-columns:1fr;}.demo-media{min-height:230px;}}
+  .note-inline{margin-top:18px;font-size:12px;color:var(--muted);line-height:1.75;}
+  @media (max-width:980px){
+    .demo-grid{grid-template-columns:1fr;gap:18px;}
+    .demo-card{flex-direction:row;}
+    .demo-media{flex:0 0 42%;aspect-ratio:auto;min-height:260px;}
+  }
+  @media (max-width:640px){
+    .demo-card{flex-direction:column;}
+    .demo-media{flex:none;aspect-ratio:4/3;min-height:0;}
+  }
 
   /* ---------- packages ---------- */
   .pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);}
@@ -328,9 +340,11 @@
     .hero-meta{font-size:13.5px;color:var(--ink-soft);}
     .eyebrow{font-size:11.5px;letter-spacing:.18em;color:var(--muted);}
     .sec-head p{font-size:15px;line-height:1.8;}
+    .demo-body .eyebrow{font-size:11px;letter-spacing:.16em;}
+    .demo-body h3{font-size:21px;}
     .demo-body p{font-size:15px;}
     .demo-body h3 small{font-size:13px;}
-    .demo-list li{font-size:12.8px;padding:6px 11px;}
+    .demo-list li{font-size:12.6px;padding:5px 11px;}
     .demo-go{font-size:15px;}
     .note-inline{font-size:13.2px;line-height:1.8;}
     .pkg-tag{font-size:11px;}
@@ -412,7 +426,7 @@
           <p class="hero-cta-note">15분 안에 업종·목표·필요한 기능을 정리해 드립니다. 계약 의무 없습니다.</p>
         </div>
         <div class="hero-actions">
-          <a class="btn btn-ghost" href="pilates/">필라테스 데모 보기 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#demo">데모 3종 보기 <span aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="#packages">패키지와 금액</a>
         </div>
         <div class="hero-meta">
@@ -440,37 +454,94 @@
           <p class="eyebrow">Portfolio · demo</p>
           <h2>먼저 결과물을 보세요.</h2>
         </div>
-        <p>아래 사이트는 실제 의뢰 없이 JOOTOPIA STUDIO가 처음부터 끝까지 직접 만든 <strong>자체 제작 데모</strong>입니다. 실제 고객 사례나 후기가 아닙니다.</p>
+        <p>아래 세 사이트는 실제 의뢰 없이 JOOTOPIA STUDIO가 처음부터 끝까지 직접 만든 <strong>자체 제작 데모</strong>입니다. 업종마다 다른 구성과 인터랙션을 담았으며, 실제 고객 사례나 후기가 아닙니다.</p>
       </div>
 
-      <a class="demo-card reveal" href="pilates/">
-        <div class="demo-media">
-          <img src="assets/studio-interior.jpg" width="1122" height="1402"
-               alt="세렌 필라테스 스튜디오 데모 메인 화면에 쓰인 스튜디오 사진" loading="lazy">
-          <span class="demo-badge">Demo 01 · 자체 제작 데모</span>
-        </div>
-        <div class="demo-body">
-          <p class="eyebrow">Pilates studio · 일산 위시티</p>
-          <h3>세렌 필라테스 스튜디오
-            <small>리포머 전문 · 1:1 / 2:1 / 4:1 소그룹</small>
-          </h3>
-          <p>
-            체험 수업으로 이어지는 흐름을 중심으로 구성한 필라테스 스튜디오 데모입니다.
-            프로그램 탭, 요일별 시간표 필터, 자주 묻는 질문, 예약 문의 모달까지
-            실제로 눌러서 작동합니다.
-          </p>
-          <ul class="demo-list">
-            <li>프로그램 탭</li>
-            <li>주간 시간표 필터</li>
-            <li>FAQ 아코디언</li>
-            <li>체험 신청 모달</li>
-            <li>모바일 하단 CTA</li>
-          </ul>
-          <span class="demo-go">데모 사이트 열어보기 <i aria-hidden="true">→</i></span>
-        </div>
-      </a>
+      <div class="demo-grid">
+        <a class="demo-card reveal" href="pilates/">
+          <div class="demo-media demo-media--pilates">
+            <img src="assets/studio-interior.jpg" width="1122" height="1402"
+                 alt="세렌 필라테스 스튜디오 데모 메인 화면에 쓰인 스튜디오 사진" loading="lazy">
+            <span class="demo-badge">Demo 01 · 자체 제작 데모</span>
+          </div>
+          <div class="demo-body">
+            <p class="eyebrow">Pilates studio · 일산 위시티</p>
+            <h3>세렌 필라테스 스튜디오
+              <small>리포머 전문 · 1:1 / 2:1 / 4:1 소그룹</small>
+            </h3>
+            <p>
+              체험 수업으로 이어지는 흐름을 중심으로 구성한 필라테스 스튜디오 데모입니다.
+              프로그램 탭, 요일별 시간표 필터, 자주 묻는 질문, 예약 문의 모달까지 눌러서 작동합니다.
+            </p>
+            <ul class="demo-list">
+              <li>프로그램 탭</li>
+              <li>요일별 시간표 필터</li>
+              <li>원장 소개</li>
+              <li>FAQ 아코디언</li>
+              <li>체험 신청 모달</li>
+              <li>모바일 하단 CTA</li>
+            </ul>
+            <span class="demo-go">데모 보기 <i aria-hidden="true">→</i></span>
+          </div>
+        </a>
+
+        <a class="demo-card reveal" href="swim/">
+          <div class="demo-media demo-media--swim">
+            <img src="assets/swim-pool.jpg" width="1536" height="1024"
+                 alt="자연광이 드는 밝은 실내 수영장 사진 (마린 키즈 스위밍 데모)" loading="lazy">
+            <span class="demo-badge">Demo 02 · 자체 제작 데모</span>
+          </div>
+          <div class="demo-body">
+            <p class="eyebrow">Kids swimming academy · 일산 정발산</p>
+            <h3>마린 키즈 스위밍
+              <small>유아 5~7세 · 초등 기초·교정 · 생존수영 특강</small>
+            </h3>
+            <p>
+              수업 단계와 셔틀 노선을 한눈에 보여 주는 키즈 수영 학원 데모입니다.
+              단계별 탭, 셔틀 노선 필터, 안전·수질 안내, 체험 수업 신청 모달을 담았습니다.
+            </p>
+            <ul class="demo-list">
+              <li>수업 단계 탭</li>
+              <li>수심 게이지</li>
+              <li>셔틀 노선 필터</li>
+              <li>안전·수질 안내</li>
+              <li>FAQ 아코디언</li>
+              <li>체험 신청 모달</li>
+              <li>모바일 하단 CTA</li>
+            </ul>
+            <span class="demo-go">데모 보기 <i aria-hidden="true">→</i></span>
+          </div>
+        </a>
+
+        <a class="demo-card reveal" href="skin/">
+          <div class="demo-media demo-media--skin">
+            <img src="assets/skin-salon.jpg" width="1122" height="1402"
+                 alt="린넨 베드와 간접 조명이 있는 프라이빗 스킨케어 룸 사진 (블랑 스킨 아틀리에 데모)" loading="lazy">
+            <span class="demo-badge">Demo 03 · 자체 제작 데모</span>
+          </div>
+          <div class="demo-body">
+            <p class="eyebrow">Premium skincare studio · 일산</p>
+            <h3>블랑 스킨 아틀리에
+              <small>1:1 프라이빗 룸 · 진정·장벽 / 윤곽·리프팅 / 브라이덜</small>
+            </h3>
+            <p>
+              예약 상담으로 이어지는 조용한 프리미엄 스킨케어 데모입니다.
+              케어 프로그램 탭, 스텝 안내, 1:1 룸 소개, 방문 전 FAQ, 예약 상담 모달을 담았습니다.
+            </p>
+            <ul class="demo-list">
+              <li>케어 프로그램 탭</li>
+              <li>스텝 타임라인</li>
+              <li>1:1 프라이빗 룸</li>
+              <li>FAQ 아코디언</li>
+              <li>예약 상담 모달</li>
+              <li>모바일 하단 CTA</li>
+            </ul>
+            <span class="demo-go">데모 보기 <i aria-hidden="true">→</i></span>
+          </div>
+        </a>
+      </div>
       <p class="note-inline">
-        데모의 상호·인물·주소·연락처·가격은 모두 예시로 만든 가상의 정보이며, 실제 업체와 관계가 없습니다.
+        세 데모의 상호·인물·주소·연락처·가격·시간표는 모두 예시로 만든 가상의 정보이며, 실제 업체와 관계가 없습니다.
         사진은 JOOTOPIA STUDIO가 직접 생성해 사용한 이미지입니다.
       </p>
     </div>
@@ -765,7 +836,9 @@
     <div class="foot-top">
       <div class="foot-brand">JOOTOPIA STUDIO<small>Small business websites, made by hand.</small></div>
       <nav class="foot-links" aria-label="바로가기">
-        <a href="pilates/">데모 사이트</a>
+        <a href="pilates/">데모 01 필라테스</a>
+        <a href="swim/">데모 02 키즈 수영</a>
+        <a href="skin/">데모 03 스킨케어</a>
         <a href="#packages">패키지</a>
         <a href="#terms">조건</a>
         <a href="mailto:dms7694@naver.com">dms7694@naver.com</a>
@@ -773,7 +846,7 @@
     </div>
     <p class="foot-note">
       본 페이지는 JOOTOPIA STUDIO가 직접 제작한 소개 페이지이며, 실적·후기로 소개된 외부 고객 사례는 없습니다.
-      데모 사이트(<a href="pilates/" style="border-bottom:1px solid var(--line);">세렌 필라테스</a>)는 상호·인물·주소·연락처·금액이 모두 가상의 예시입니다.<br>
+      데모 사이트(<a href="pilates/" style="border-bottom:1px solid var(--line);">세렌 필라테스</a> · <a href="swim/" style="border-bottom:1px solid var(--line);">마린 키즈 스위밍</a> · <a href="skin/" style="border-bottom:1px solid var(--line);">블랑 스킨 아틀리에</a>)는 상호·인물·주소·연락처·금액이 모두 가상의 예시입니다.<br>
       상담: dms7694@naver.com · 제작 문의는 메일로 받습니다. &nbsp;© 2026 JOOTOPIA STUDIO.
     </p>
   </div>
