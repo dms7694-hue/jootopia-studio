@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>check</title>
+<style>html,body{margin:0;background:#111}iframe{border:0;display:block;width:390px;height:844px;background:#fff}#out{position:fixed;right:8px;bottom:8px;width:520px;background:#000;color:#8fe08f;font:12px/1.5 monospace;padding:10px;white-space:pre-wrap}</style></head>
+<body><iframe id="frame"></iframe><pre id="out">…</pre><script>
+var q=new URLSearchParams(location.search),f=document.getElementById('frame');
+f.src=(q.get('p')==='studio'?'../':'../pilates/')+'?cb='+Date.now();
+f.addEventListener('load',function(){setTimeout(function(){
+ var d=f.contentDocument,w=f.contentWindow;
+ var st=d.createElement('style');st.textContent='html{scrollbar-width:none!important}html::-webkit-scrollbar{display:none!important}';d.head.appendChild(st);
+ var vw=w.innerWidth,bad=[];
+ d.querySelectorAll('body *').forEach(function(el){var r=el.getBoundingClientRect();if(r.width>0&&(r.right>vw+1||r.left<-1)){bad.push(el.tagName.toLowerCase()+'.'+(el.className||'').toString().split(' ')[0]+' ['+Math.round(r.left)+'→'+Math.round(r.right)+']'+(el.closest('.tabs')?' (tab scroller)':''))}});
+ document.getElementById('out').textContent=w.location.pathname+'\ninnerWidth='+vw+' scrollWidth='+d.documentElement.scrollWidth+' overflow='+(d.documentElement.scrollWidth>vw+1)+'\nwide: '+(bad.slice(0,8).join(', ')||'none');
+},900)});
+window.go=function(y){f.contentWindow.scrollTo(0,y)};
+</script></body></html>
