@@ -340,8 +340,8 @@
     padding:clamp(16px,2.1vw,26px) clamp(16px,2.1vw,26px) clamp(18px,2.4vw,28px);
   }
   .dir-top{display:grid;grid-template-columns:minmax(0,176px) minmax(0,1fr);column-gap:clamp(16px,2vw,24px);align-items:start;}
-  .dir-photo{grid-row:1 / span 2;background:var(--bg);}
-  .dir-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;}
+  .dir-photo{grid-row:1 / span 2;background:var(--bg);border-radius:14px;overflow:hidden;}
+  .dir-photo img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;display:block;}
   .dir-id{min-width:0;padding-top:2px;}
   .dir-name{font-family:var(--serif);font-size:clamp(23px,2.3vw,29px);font-weight:500;letter-spacing:.01em;line-height:1.25;margin-top:8px;}
   .dir-role{margin-top:6px;font-size:12px;letter-spacing:.12em;color:var(--taupe);line-height:1.6;}
@@ -836,7 +836,7 @@
         <article class="dir-card">
           <div class="dir-top">
             <figure class="dir-photo">
-              <img src="assets/director-baek.jpg" width="528" height="660" decoding="async" alt="백명철 대표원장 프로필 사진. 대구보건대·강원대학교 물리치료학과 졸업, 대구대학교 물리치료학과 스포츠·정형 전공 석사·물리치료전공 박사 과정. 보건복지부 물리치료사 면허, 노르웨이 인증 레드코드 슬링운동치료 전문가(전국 36명, 평택 유일 CNP) 자격, 필라테스 국제강사 자격, 운동처방사 1급, 슈로스 운동법·다이내믹 테이핑 자격 보유. 근막 움직임 연구회 대표 강사, 신경포착 치료법 대표, 대한 물리치료사 협회·대한 정형도수치료학회·대한 고유수용성 신경근 촉진법 정회원. 前 군선병원·이안한방병원·튼튼정형외과 물리치료사 및 물리치료실 실장, 現 코어케어 슬링&amp;필라테스 대표원장.">
+              <img src="assets/director-baek.jpg" width="640" height="800" decoding="async" alt="백명철 대표원장 프로필 사진. 대구보건대·강원대학교 물리치료학과 졸업, 대구대학교 물리치료학과 스포츠·정형 전공 석사·물리치료전공 박사 과정. 보건복지부 물리치료사 면허, 노르웨이 인증 레드코드 슬링운동치료 전문가(전국 36명, 평택 유일 CNP) 자격, 필라테스 국제강사 자격, 운동처방사 1급, 슈로스 운동법·다이내믹 테이핑 자격 보유. 근막 움직임 연구회 대표 강사, 신경포착 치료법 대표, 대한 물리치료사 협회·대한 정형도수치료학회·대한 고유수용성 신경근 촉진법 정회원. 前 굳센병원·이안한방병원·튼튼정형외과 물리치료사 및 물리치료실 실장, 現 코어케어 슬링&amp;필라테스 대표원장.">
             </figure>
             <div class="dir-id">
               <p class="eyebrow">Director</p>
@@ -882,7 +882,7 @@
               <h4>경력</h4>
               <ul class="cred">
                 <li>前 2사단 사단의무대 사단장, 부사단장, 참모장 전문 물리치료병</li>
-                <li>前 군선병원(前 삼성라이온즈 협약병원) 운동전문 물리치료사</li>
+                <li>前 굳센병원(前 삼성라이온즈 협약병원) 운동전문 물리치료사</li>
                 <li>前 이안한방병원 도수, 운동치료 전문 물리치료사</li>
                 <li>前 튼튼정형외과 도수, 운동치료 물리치료실 실장</li>
                 <li>現 코어케어 슬링 &amp; 필라테스 대표원장</li>
@@ -894,7 +894,7 @@
         <article class="dir-card">
           <div class="dir-top">
             <figure class="dir-photo">
-              <img src="assets/trainer-lee.jpg" width="480" height="600" decoding="async" alt="이정연 물리치료사·트레이너 프로필 사진. 울산과학대학교 물리치료학과 졸업. 보건복지부 물리치료사 면허, 스포츠재활 처방사 1급, 운동처방사 1급. 노르웨이 인증 레드코드 슬링운동치료(Neurac 1·2)와 PNF, MTT, KEMA, 건강지도 오십견 치료법, 볼란스 교육 이수. 前 세민에스 요양병원 신경계 전문 물리치료사, 정안 의료재단 중앙병원·양산 넘버원 마취통증의학과 의원 도수·운동 전문 물리치료사, 울산 월핏재활운동센터·헬스케어 재활센터 재활 트레이너.">
+              <img src="assets/trainer-lee.jpg" width="640" height="800" decoding="async" alt="이정연 물리치료사·트레이너 프로필 사진. 울산과학대학교 물리치료학과 졸업. 보건복지부 물리치료사 면허, 스포츠재활 처방사 1급, 운동처방사 1급. 노르웨이 인증 레드코드 슬링운동치료(Neurac 1·2)와 PNF, MTT, KEMA, 건강지도 오십견 치료법, 볼란스 교육 이수. 前 세민에스 요양병원 신경계 전문 물리치료사, 정안 의료재단 중앙병원·양산 넘버원 마취통증의학과 의원 도수·운동 전문 물리치료사, 울산 월핏재활운동센터·헬스케어 재활센터 재활 트레이너.">
             </figure>
             <div class="dir-id">
               <p class="eyebrow">Trainer</p>
