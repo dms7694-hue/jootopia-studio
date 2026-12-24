@@ -7,6 +7,14 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231C1B19'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='32' fill='%23F7F6F2' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
 <meta name="description" content="평택 고덕 재활운동센터, 코어케어 슬링&필라테스. 물리치료사 출신 전문가와 함께하는 1:1 맞춤 재활운동. 슬링 운동부터 재활 필라테스, 재활 PT까지 한공간에서! 1회 무료 체험(체형분석 포함).">
 <meta name="theme-color" content="#F7F6F2">
+<script>
+  /* first-entry logo splash: only once per browser session (avoid re-showing on reload / hash nav) */
+  (function(){
+    try{
+      if(!sessionStorage.getItem('cc_splash_v1')){ document.documentElement.classList.add('cc-splash'); }
+    }catch(e){}
+  })();
+</script>
 <meta property="og:title" content="코어케어 슬링&필라테스 · 평택 고덕">
 <meta property="og:description" content="물리치료사 출신 전문가와 함께하는 1:1 맞춤 재활운동. 슬링 운동부터 재활 필라테스, 재활 PT까지 한공간에서! 1회 무료 체험(체형분석 포함).">
 <meta property="og:type" content="website">
@@ -18,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
-<noscript><style>.view[hidden]{display:block !important;}</style></noscript>
+<noscript><style>.view[hidden]{display:block !important;}.splash{display:none !important;}</style></noscript>
 <style>
   :root{
     --bg:#F7F6F2;
@@ -170,7 +178,7 @@
 
   /* ---------- view system ---------- */
   .view{background:var(--bg);padding-bottom:clamp(46px,6vw,84px);}
-  .view:has(.home-hero){padding-bottom:clamp(26px,3vw,44px);}
+  #view-home{padding-bottom:0;}
   .vhead{padding-top:clamp(34px,4.4vw,62px);max-width:800px;}
   .vhead h2{
     font-family:var(--serif);font-weight:300;font-size:clamp(27px,3.5vw,44px);
@@ -250,6 +258,88 @@
     .qcard b{font-size:16.5px;}
     .qcard span{font-size:10.8px;}
     .qcard i{padding-top:9px;font-size:11px;}
+  }
+
+  /* ---------- HOME · 50:50 split first screen (2026-12-24) ---------- */
+  .split-hero{
+    display:grid;
+    grid-template-columns:1fr 1fr;               /* 정확히 50% / 50% */
+    min-height:calc(100vh - var(--hd) - 1px);
+    min-height:calc(100svh - var(--hd) - 1px);   /* 헤더 74px + 하단 보더 1px */
+    background:#FFFFFF;
+  }
+  /* 좌측 50% · 순백 + CORE CARE 로고 */
+  .split-left{
+    background:#FFFFFF;
+    display:flex;align-items:center;justify-content:center;
+    padding:clamp(32px,4.5vw,72px);
+    min-width:0;
+  }
+  .split-left img{
+    width:clamp(220px,23.1vw,340px);             /* 1440px에서 333px = 좌측 패널의 46% */
+    height:auto;
+  }
+  /* 우측 50% · 웜 베이지 + 3줄 문구 + 슬링 사진 */
+  .split-right{
+    background:#F7F6F2;
+    display:flex;align-items:center;justify-content:center;
+    padding:clamp(36px,4.4vw,64px) clamp(28px,4.4vw,64px);
+    min-width:0;
+  }
+  .split-inner{width:100%;max-width:593px;}
+  .split-copy{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:clamp(26px,2.78vw,40px);
+    line-height:1.5;
+    letter-spacing:-0.02em;
+    color:var(--ink);
+  }
+  .split-copy span{display:block;white-space:nowrap;}
+  .split-fig{
+    margin-top:clamp(28px,3.7vw,52px);
+    aspect-ratio:3/2;
+    border-radius:2px;
+    overflow:hidden;
+    background:#E9E6DF;
+    box-shadow:0 26px 50px -34px rgba(28,27,25,.30);
+  }
+  .split-fig img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;}
+
+  /* mobile (≤959px) · 헤더 → 흰 배경 2줄 문구 → 웜 베이지 영역에 로고 크게 단독 → 하단 4버튼 바 */
+  @media (max-width:959px){
+    .split-hero{
+      grid-template-columns:minmax(0,1fr);
+      grid-template-rows:auto minmax(0,1fr);
+      min-height:calc(100vh - var(--hd) - var(--bar-h) - 2px);
+      min-height:calc(100svh - var(--hd) - var(--bar-h) - 2px);  /* 헤더·바 보더 1px씩 */
+    }
+    /* 1) 흰 배경 · 짧은 2줄 문구 (가운데 정렬) */
+    .split-right{
+      order:1;
+      background:#FFFFFF;
+      padding:clamp(26px,7vw,36px) 22px clamp(28px,7.4vw,38px);
+      align-items:flex-start;
+    }
+    .split-inner{max-width:none;}
+    .split-copy{
+      font-size:clamp(16px,4.6vw,20px);            /* 390px에서 17.9px */
+      line-height:1.62;
+      letter-spacing:-0.03em;
+      text-align:center;
+    }
+    .split-copy span{display:inline;}
+    .split-copy span:first-child{display:block;}
+    .split-copy span:last-child{display:inline-block;}
+    .split-fig{display:none;}                       /* 사진은 모바일에서 생략 */
+    /* 2) 웜 베이지 사각 영역 · CORE CARE 로고 단독 크게 */
+    .split-left{
+      order:2;
+      background:#F7F6F2;
+      padding:24px;
+      min-height:0;
+    }
+    .split-left img{width:clamp(200px,68vw,300px);}  /* 390px에서 265px */
   }
 
   /* ---------- ABOUT ---------- */
@@ -553,8 +643,29 @@
     body{padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom) + 30px);}
     .ft{padding-bottom:calc(28px + env(safe-area-inset-bottom));}
   }
+  /* ---------- first-entry logo splash ---------- */
+  .splash{
+    position:fixed;inset:0;z-index:300;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--bg);
+    opacity:0;visibility:hidden;pointer-events:none;
+  }
+  html.cc-splash .splash{
+    visibility:visible;
+    animation:ccSplash 1s ease both;
+  }
+  .splash img{width:clamp(220px,32vw,340px);height:auto;}
+  @keyframes ccSplash{
+    0%{opacity:0;}
+    24%{opacity:1;}
+    72%{opacity:1;}
+    100%{opacity:0;}
+  }
+  @media (max-width:959px){ .splash img{width:min(70vw,300px);} }
+
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
+    html.cc-splash .splash{animation:none;opacity:1;}
     .panel.active{animation:none;}
     *,*::before,*::after{transition-duration:.01ms !important;}
   }
@@ -605,6 +716,11 @@
 <body>
 
 <a class="skip" href="#main" id="skip">본문 바로가기</a>
+
+<!-- ================= FIRST-ENTRY SPLASH ================= -->
+<div class="splash" id="splash" aria-hidden="true">
+  <img src="assets/corecare-logo.svg" width="892" height="544" alt="" decoding="async">
+</div>
 
 <header class="hd" id="hd">
   <div class="hd-in">
@@ -658,8 +774,35 @@
 
 <main id="main" tabindex="-1">
 
-  <!-- ================= VIEW · HOME ================= -->
+  <!-- ================= VIEW · HOME (50:50 split first screen) ================= -->
   <section class="view" id="view-home" data-view="home" aria-label="HOME">
+    <div class="split-hero">
+      <!-- 좌측 50% · 순백 · CORE CARE 로고 -->
+      <div class="split-left">
+        <img src="assets/corecare-logo.svg" width="892" height="544"
+             alt="CORE CARE 슬링 심볼 로고 — 검은 아치와 빨간 슬링, 고리, CORE CARE 워드마크"
+             fetchpriority="high" decoding="async">
+      </div>
+      <!-- 우측 50% · 웜 베이지 · 3줄 문구 + 1:1 슬링 수업 사진 -->
+      <div class="split-right">
+        <div class="split-inner">
+          <h1 class="split-copy">
+            <span>전 강사 물리치료사 출신</span>
+            <span>평택 유일,</span> <span>노르웨이 인증 슬링운동 전문가</span>
+          </h1>
+          <figure class="split-fig">
+            <img src="assets/sling-core-3x2.jpg" width="1012" height="675"
+                 alt="원장이 침대 위에 누운 회원의 다리와 골반을 붉은 슬링에 매달아 1:1로 자세를 잡아 주는 슬링 수업 장면"
+                 decoding="async">
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VIEW · ABOUT ================= -->
+  <section class="view" id="view-about" data-view="about" aria-label="센터 소개" hidden>
+    <!-- 2026-12-24: 기존 HOME 히어로·퀵카드 블록을 센터 소개 맨 위로 이동 -->
     <div class="home-hero">
       <div class="hero-grid">
         <div class="hero-copy">
@@ -703,10 +846,7 @@
         </a>
       </nav>
     </div>
-  </section>
 
-  <!-- ================= VIEW · ABOUT ================= -->
-  <section class="view" id="view-about" data-view="about" aria-label="센터 소개" hidden>
     <div class="wrap">
       <header class="vhead">
         <p class="eyebrow">About · 센터 소개</p>
@@ -1560,6 +1700,24 @@
     if(e.key === 'ArrowLeft'){ lbIndex = (lbIndex - 1 + gitems.length) % gitems.length; lbRender(); }
     if(e.key === 'ArrowRight'){ lbIndex = (lbIndex + 1) % gitems.length; lbRender(); }
   });
+
+  /* ---------- first-entry logo splash ---------- */
+  var splash = document.getElementById('splash');
+  if(splash){
+    var root = document.documentElement;
+    if(root.classList.contains('cc-splash')){
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var splashMs = reduceMotion ? 500 : 1000;
+      window.setTimeout(function(){
+        root.classList.remove('cc-splash');
+        splash.hidden = true;
+        splash.style.pointerEvents = 'none';
+        try{ sessionStorage.setItem('cc_splash_v1', '1'); }catch(e){}
+      }, splashMs);
+    }else{
+      splash.hidden = true;
+    }
+  }
 
   /* ---------- init ---------- */
   onRoute();
