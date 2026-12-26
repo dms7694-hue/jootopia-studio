@@ -8,12 +8,8 @@
 <meta name="description" content="평택 고덕 재활운동센터, 코어케어 슬링&필라테스. 물리치료사 출신 전문가와 함께하는 1:1 맞춤 재활운동. 슬링 운동부터 재활 필라테스, 재활 PT까지 한공간에서! 1회 무료 체험(체형분석 포함).">
 <meta name="theme-color" content="#F7F6F2">
 <script>
-  /* first-entry logo splash: only once per browser session (avoid re-showing on reload / hash nav) */
-  (function(){
-    try{
-      if(!sessionStorage.getItem('cc_splash_v1')){ document.documentElement.classList.add('cc-splash'); }
-    }catch(e){}
-  })();
+  /* logo splash: replays on every page load / reload (in-page hash navigation does not re-run this) */
+  document.documentElement.classList.add('cc-splash');
 </script>
 <meta property="og:title" content="코어케어 슬링&필라테스 · 평택 고덕">
 <meta property="og:description" content="물리치료사 출신 전문가와 함께하는 1:1 맞춤 재활운동. 슬링 운동부터 재활 필라테스, 재활 PT까지 한공간에서! 1회 무료 체험(체형분석 포함).">
@@ -1701,7 +1697,7 @@
     if(e.key === 'ArrowRight'){ lbIndex = (lbIndex + 1) % gitems.length; lbRender(); }
   });
 
-  /* ---------- first-entry logo splash ---------- */
+  /* ---------- logo splash (every page load; not on hash view switch) ---------- */
   var splash = document.getElementById('splash');
   if(splash){
     var root = document.documentElement;
@@ -1712,7 +1708,6 @@
         root.classList.remove('cc-splash');
         splash.hidden = true;
         splash.style.pointerEvents = 'none';
-        try{ sessionStorage.setItem('cc_splash_v1', '1'); }catch(e){}
       }, splashMs);
     }else{
       splash.hidden = true;
